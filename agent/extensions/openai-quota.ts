@@ -26,7 +26,7 @@ type UsageReport = {
 
 type UsageResponse = {
 	reports?: UsageReport[];
-	accountsWithoutUsage?: unknown[];
+	accountsWithoutUsage?: { provider?: string; usageAuthRejected?: number }[];
 };
 
 type QuotaWindow = {
@@ -50,6 +50,7 @@ type QuotaSnapshot = {
 export type QuotaResult =
 	| { kind: "ok"; quota: QuotaSnapshot }
 	| { kind: "nodata" }
+	| { kind: "auth"; status: number }
 	| { kind: "absent" }
 	| { kind: "error" };
 
@@ -98,6 +99,8 @@ export function parseQuota(response: UsageResponse): QuotaSnapshot | null {
 export function classifyUsage(response: UsageResponse): QuotaResult {
 	const quota = parseQuota(response);
 	if (quota) return { kind: "ok", quota };
+	const rejected = response.accountsWithoutUsage?.find(account => typeof account.usageAuthRejected === "number");
+	if (rejected?.usageAuthRejected) return { kind: "auth", status: rejected.usageAuthRejected };
 	const hasAccounts = (response.reports?.length ?? 0) > 0 || (response.accountsWithoutUsage?.length ?? 0) > 0;
 	return hasAccounts ? { kind: "nodata" } : { kind: "absent" };
 }
@@ -147,6 +150,15 @@ export default function (pi: ExtensionAPI) {
 			}
 			if (result.kind === "error") {
 				ctx.ui.setStatus(STATUS_KEY, ctx.ui.theme.fg("muted", "OpenAI quota unavailable"));
+				return;
+			}
+			if (result.kind === "auth") {
+				ctx.ui.setStatus(
+					STATUS_KEY,
+					[ctx.ui.theme.fg("accent", "OpenAI"), ctx.ui.theme.fg("warning", `usage login rejected (${result.status}): run /login`)].join(
+						ctx.ui.theme.fg("muted", " │ "),
+					),
+				);
 				return;
 			}
 			if (result.kind === "nodata") {

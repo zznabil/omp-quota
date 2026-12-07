@@ -4,11 +4,17 @@
 
 <sub>Example rows. Numbers are made up.</sub>
 
-Live subscription quota in your OMP statusline. Install either extension or both.
+Live Claude and Codex subscription quotas in **OMP, Claude Code, Codex CLI and OpenCode**. The three companion footers also show the active session’s prompt-cache hit rate and its latest call.
+
+```text
+Cache 99.5% last 99.9% │ Claude 5h 100% 7d 0% 1d8h │ Codex 7d 89% 6d6h (remaining)
+```
+
+Percentages beside `5h` and `7d` show quota **remaining**. Times count down to reset. `—` means no value was reported.
 
 <img src="assets/providers.svg" alt="Supported providers: OpenAI Codex (5h, 7d, banked resets) and Claude (5h, 7d, banked resets)" width="100%">
 
-## Install
+## Install the OMP extensions
 
 ```sh
 mkdir -p ~/.omp/agent/extensions
@@ -17,6 +23,66 @@ cp agent/extensions/anthropic-quota.ts ~/.omp/agent/extensions/  # Claude
 ```
 
 Copy only the file for the provider you use, then restart OMP.
+
+## Install a companion footer
+
+Start with Node.js on `PATH` and a working `omp usage --json`. Authenticate your providers in OMP. The companion footers do not require the OMP extensions.
+
+Download and extract the [latest release](https://github.com/zznabil/omp-quota/releases/latest). Copy these files from the extracted directory, creating the destination folders as needed. `~` means your home directory.
+
+| Host | Source | Destination |
+|---|---|---|
+| All three | `statuslines/claude/quota-statusline.mjs` | `~/.claude/quota-statusline.mjs` |
+| Codex CLI | `statuslines/codex/quota-statusline.mjs` | `~/.codex/quota-statusline.mjs` |
+| OpenCode 2 | `statuslines/opencode/tui.js` | `~/.config/opencode/plugins/cache-rate/tui.js` |
+
+Install the shared reader even if you never use Claude Code. It refreshes `omp usage --json` in the background and caches quota data under `~/.cache/omp-quota/` for 60 seconds.
+
+### Claude Code
+
+Merge this entry into `~/.claude/settings.json`. Replace `/absolute/home` with your actual home path; on Windows, forward slashes work inside quoted paths.
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "node \"/absolute/home/.claude/quota-statusline.mjs\"",
+    "padding": 0
+  }
+}
+```
+
+### Codex CLI
+
+Use a CLI build that supports `tui_extensions_statusline`. Merge these keys into the corresponding sections of `~/.codex/config.toml` rather than adding duplicate tables:
+
+```toml
+[features]
+tui_extensions_statusline = true
+
+[tui]
+status_line_provider = { server = "quota-statusline", tool = "statusline" }
+
+[mcp_servers.quota-statusline]
+command = "node"
+args = ["/absolute/home/.codex/quota-statusline.mjs"]
+```
+
+Use an absolute path in `args`. The provider reads the latest call from the active thread under `CODEX_HOME` (default `~/.codex`).
+
+### OpenCode
+
+Append the plugin’s **absolute file URL** to `plugins` in `~/.config/opencode/cli.json`. Keep existing plugins. Example for macOS or Linux:
+
+```json
+{
+  "plugins": ["file:///absolute/home/.config/opencode/plugins/cache-rate/tui.js"]
+}
+```
+
+On Windows use `file:///C:/Users/YOUR-NAME/.config/opencode/plugins/cache-rate/tui.js`. If this URL is already registered, update the file only. Open a fresh TUI session.
+
+**Check:** After one model response, look for `Cache … last …` and your available quota windows. A first launch can show `quota: loading…` while OMP fetches usage.
 
 <img src="assets/flow.svg" alt="How it works: omp usage, read the limits, update the statusline" width="100%">
 
@@ -44,6 +110,7 @@ Copy only the file for the provider you use, then restart OMP.
 
 ```sh
 bun test agent/extensions
+node --test statuslines/footers.test.mjs
 ```
 
 </details>

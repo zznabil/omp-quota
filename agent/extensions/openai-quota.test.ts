@@ -61,6 +61,9 @@ describe("parseQuota", () => {
 });
 
 describe("classifyUsage", () => {
+	test("reports a rejected quota login", () => {
+		expect(classifyUsage({ accountsWithoutUsage: [{ usageAuthRejected: 401 }] })).toEqual({ kind: "auth", status: 401 });
+	});
 	test("hides the entry when the provider has no accounts", () => {
 		expect(classifyUsage({ reports: [], accountsWithoutUsage: [] })).toEqual({ kind: "absent" });
 		expect(classifyUsage({})).toEqual({ kind: "absent" });
