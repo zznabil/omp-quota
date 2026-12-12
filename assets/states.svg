@@ -6,16 +6,16 @@
 <text x="282" y="42" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="13" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">STATUSLINE ROW</text>
 <text x="712" y="42" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="13" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">WHEN</text>
 <text x="32" y="81.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">Subscribed</text>
-<text x="282" y="81.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="14" xml:space="preserve"><tspan fill="#e95378">Claude</tspan><tspan fill="#707275"> │ ⏱︎ 5h 76% · 3h │ ↻ 7d 94% · 10h</tspan></text>
+<text x="282" y="81.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="14" xml:space="preserve"><tspan fill="#2aa198">Claude</tspan><tspan fill="#707275"> 5h 76% 3h12m 7d 94% 10h5m</tspan></text>
 <text x="712" y="81.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">limits are reported</text>
 <text x="32" y="125.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">Not logged in</text>
-<text x="282" y="125.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">(row hidden)</text>
+<text x="282" y="125.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">(provider hidden)</text>
 <text x="712" y="125.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">no subscription</text>
 <text x="32" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">Logged in, no limits</text>
-<text x="282" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="14" xml:space="preserve"><tspan fill="#e95378">OpenAI</tspan><tspan fill="#707275"> │ no quota data</tspan></text>
+<text x="282" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="14" xml:space="preserve"><tspan fill="#2aa198">Codex</tspan><tspan fill="#707275"> no quota data</tspan></text>
 <text x="712" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">plan without usage data</text>
 <text x="32" y="213.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">Check failed</text>
-<text x="282" y="213.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">OpenAI quota unavailable</text>
+<text x="282" y="213.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">last known, or quota unavailable</text>
 <text x="712" y="213.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">real failure or timeout only</text>
 <line x1="20" y1="20" x2="960" y2="20" stroke="#3b5560"/>
 <line x1="20" y1="54" x2="960" y2="54" stroke="#3b5560"/>
