@@ -6,14 +6,14 @@
 <text x="132" y="42" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="13" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">WHAT HAPPENS</text>
 <text x="552" y="42" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="13" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">RUNS</text>
 <text x="32" y="81.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">1 ASK</text>
-<text x="132" y="81.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#93a1a1" text-anchor="start" xml:space="preserve">omp usage --provider … --json</text>
+<text x="132" y="81.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#93a1a1" text-anchor="start" xml:space="preserve">omp usage --json</text>
 <text x="552" y="81.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">on session start</text>
 <text x="32" y="125.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">2 READ</text>
-<text x="132" y="125.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#93a1a1" text-anchor="start" xml:space="preserve">5h · 7d · banked resets</text>
+<text x="132" y="125.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#93a1a1" text-anchor="start" xml:space="preserve">cache · 5h · 7d · banked resets</text>
 <text x="552" y="125.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">after every turn</text>
 <text x="32" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="600" fill="#5ebdec" text-anchor="start" xml:space="preserve">3 UPDATE</text>
-<text x="132" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#93a1a1" text-anchor="start" xml:space="preserve">one statusline row per provider</text>
-<text x="552" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">every 5 min, 10 s timeout</text>
+<text x="132" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#93a1a1" text-anchor="start" xml:space="preserve">one statusline row</text>
+<text x="552" y="169.0" font-family="Consolas,'Cascadia Mono','SF Mono',Menlo,monospace" font-size="15" font-weight="400" fill="#707275" text-anchor="start" xml:space="preserve">every 5 min, 30 s timeout</text>
 <line x1="20" y1="20" x2="940" y2="20" stroke="#3b5560"/>
 <line x1="20" y1="54" x2="940" y2="54" stroke="#3b5560"/>
 <line x1="20" y1="98" x2="940" y2="98" stroke="#3b5560"/>
